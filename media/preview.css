@@ -1,0 +1,161 @@
+:root {
+  color-scheme: light;
+  --ink: #282728;
+  --muted: #746f64;
+  --rule: #e5dfd2;
+  --accent: #006cac;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #faf8f1;
+  color: var(--ink);
+  font-family: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+}
+
+main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+  height: 100%;
+  padding: 0 clamp(18px, 8vw, 64px);
+}
+
+header,
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--muted);
+  user-select: none;
+}
+
+header {
+  height: clamp(44px, 10vh, 88px);
+  gap: 16px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+header::before,
+header::after {
+  content: "";
+  flex: 1 0 10%;
+  height: 1px;
+  background: var(--rule);
+}
+
+#name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+section {
+  overflow: clip;
+  min-height: 0;
+}
+
+article {
+  height: 100%;
+  column-count: 1;
+  column-fill: auto;
+  column-gap: 32px;
+  font-size: clamp(16px, 3.4vw, 19px);
+  line-height: 1.95;
+  text-align: justify;
+  line-break: strict;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+
+p {
+  margin: 0;
+  text-indent: 2em;
+  orphans: 1;
+  widows: 1;
+}
+
+p.indented {
+  text-indent: 0;
+}
+
+p:empty::before {
+  content: "\00a0";
+}
+
+nav {
+  height: clamp(44px, 9vh, 76px);
+  gap: clamp(10px, 4vw, 32px);
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+button:enabled:hover,
+button:focus-visible {
+  color: var(--accent);
+}
+
+button:focus-visible {
+  outline: 1px dashed currentColor;
+}
+
+button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+output {
+  font: 15px Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  min-width: 6em;
+  text-align: center;
+}
+
+#current {
+  color: var(--ink);
+}
+
+.slash {
+  color: #b9b1a3;
+  margin: 0 10px;
+}
+
+@media (max-height: 200px) {
+  header {
+    display: none;
+  }
+
+  main {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
